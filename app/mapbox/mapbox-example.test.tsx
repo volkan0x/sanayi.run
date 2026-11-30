@@ -48,6 +48,19 @@ test('explains how to configure a missing token', () => {
   expect(mocks.map).not.toHaveBeenCalled()
 })
 
+test('opens on Bursa at a city-wide zoom', () => {
+  render(<MapboxExample accessToken="public-token" />)
+  expect(mocks.map).toHaveBeenCalledWith(
+    expect.objectContaining({
+      center: [29.061, 40.1885],
+      zoom: 12,
+      minZoom: expect.any(Number)
+    })
+  )
+  expect(mocks.map.mock.calls[0][0].minZoom).toBeLessThanOrEqual(12)
+  expect(screen.getByLabelText('Map of Bursa')).toBeInTheDocument()
+})
+
 test('adds the scoped clip and replacement model and cleans up the map', () => {
   const { unmount } = render(<MapboxExample accessToken="public-token" />)
   expect(mocks.map).toHaveBeenCalledWith(

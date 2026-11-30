@@ -9,7 +9,11 @@ const nextConfig = {
   env: { BOTID_ENABLED: botIdEnabled ? 'true' : 'false' },
   skipTrailingSlashRedirect: true,
   experimental: {
-    staleTimes: { dynamic: 300 }
+    staleTimes: { dynamic: 300 },
+    ...(process.env.NODE_ENV === 'development' &&
+      process.env.CODESPACES === 'true' && {
+        serverActions: { allowedOrigins: ['localhost:3000'] }
+      })
   },
   async headers() {
     return [

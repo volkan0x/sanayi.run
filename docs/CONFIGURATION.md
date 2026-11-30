@@ -19,10 +19,14 @@ This guide covers the optional features and their configuration in Morphic.
 
 ## Mapbox example
 
-The `/mapbox` route displays a Mapbox Standard map with a clipped landmark and
-a replacement 3D model. Set `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN` to a public
+The `/mapbox` route opens on Bursa and displays a Mapbox Standard map with a
+clipped landmark and a replacement 3D model in London. Set `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN` to a public
 Mapbox access token before building the app. This token is exposed to browsers,
 so restrict it to your application's URLs in your Mapbox account.
+
+In Codespaces development, Server Actions also accept the `localhost:3000`
+origin to support local port forwarding. This exception applies to all Server
+Actions and does not apply to production builds or other environments.
 
 ## Database
 
@@ -51,6 +55,7 @@ bun run migrate
 ```
 
 This command applies all migrations from the `drizzle/` directory. Docker runs migrations automatically on startup when a database connection string is configured. Otherwise, it skips migrations and starts in stateless mode.
+Migrations use the same verified TLS setting as the application. For local PostgreSQL without TLS, set `DATABASE_SSL_DISABLED=true`.
 
 ## AI Providers
 

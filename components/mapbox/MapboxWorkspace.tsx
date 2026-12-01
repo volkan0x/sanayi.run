@@ -411,10 +411,10 @@ export function MapboxWorkspace({
                   setCountry(item)
                   setCountries([])
                   setQuery(item.name.common)
-                  map?.flyTo(
-                    { lng: item.latlng[1], lat: item.latlng[0] },
-                    5
-                  )
+                  map?.flyTo({
+                    center: [item.latlng[1], item.latlng[0]],
+                    zoom: 5
+                  })
                 }}
               >
                 {item.name.common}
@@ -609,7 +609,7 @@ export function MapboxWorkspace({
                     <button
                       className="min-w-0 flex-1 truncate text-left"
                       onClick={() =>
-                        map?.flyTo({ lng: place.lng, lat: place.lat }, 14)
+                        map?.flyTo({ center: [place.lng, place.lat], zoom: 14 })
                       }
                     >
                       <strong>{place.name}</strong>
